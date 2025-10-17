@@ -1,17 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="styles.css">
-  <title>Vanilla JavaScript App</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple File Upload</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-  <main>
-    <h1>Vanilla JavaScript App</h1>
-  </main>
+    <div class="upload-container">
+        <img src="poweroffice-logo.png" style="width:100px; height: auto;" alt="Logo" class="logo"/>
+        <h2>Konverter Duett til PowerOffice Go TEST</h2>
+        <p>Velg organisasjonsnummer for klienten, standard landbruksavdeling og filer for opplasting.</p>
+        <p>Hjelpesentersiden ... dokumenterer hvilke filer du trenger fra Duett. </p>
+        <form id="uploadForm">
+            <input type="text" id="orgnr" name="orgnr" placeholder="Organisasjonsnummer" required /><br>
+            <div class="radio-group">
+                <p>Velg standard landbruksavdeling:</p>
+                <div class "radio-box">
+                <label for="jordbruk">
+                    <input type="radio" id="jordbruk" name="std_landbruksavd" value="Jordbruk">
+                    Jordbruk
+                </label>
+                </div>
+                <div class "radio-box">
+                <label for="skogbruk">
+                    <input type="radio" id="skogbruk" name="std_landbruksavd" value="Skogbruk">
+                    Skogbruk
+                </label>
+                </div>
+                <div class "radio-box">
+                <label for="annen_naering">                        
+                    <input type="radio" id="annen_naering" name="std_landbruksavd" value="Annen næring">
+                    Annen næring
+                </label>
+                </div>
+                <div class "radio-box">
+                <label for="Ikke landbruksklient">
+                    <input type="radio" id="Ikke landbruksklient" name="std_landbruksavd" value="Ikke landbruksklient">
+                    Ikke landbruksklient
+                </label>
+                </div>
+            </div>
+            <input type="file" id="fileInput" multiple required />
+            <button type="submit">Konverter</button>
+        </form>
+        <p id="responseMessage"></p>
+    </div>
+    <script src="script.js"></script>
 </body>
-
 </html>
